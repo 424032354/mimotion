@@ -28,6 +28,7 @@ def get_min_max_by_time(hour=None, minute=None):
     if minute is None:
         minute = time_bj.minute
     time_rate = min((hour * 60 + minute) / (12 * 60), 1)
+    print(f"get_min_max_by_time,time_rate：{time_rate}\n")
     min_step = get_int_value_default(config, 'MIN_STEP', 18000)
     max_step = get_int_value_default(config, 'MAX_STEP', 25000)
     return int(time_rate * min_step), int(time_rate * max_step)
@@ -238,6 +239,7 @@ def run_single_account(total, idx, user_mi, passwd_mi):
     log_str = f"[{format_now()}]\n{idx_info}账号：{desensitize_user_name(user_mi)}\n"
     try:
         runner = MiMotionRunner(user_mi, passwd_mi)
+        print(f"min_step：{min_step},max_step：{max_step}\n")
         exec_msg, success = runner.login_and_post_step(min_step, max_step)
         log_str += runner.log_str
         log_str += f'{exec_msg}\n'
@@ -350,6 +352,7 @@ if __name__ == "__main__":
             print("未正确配置账号密码，无法执行")
             exit(1)
         min_step, max_step = get_min_max_by_time()
+        print(f"__main__,min_step：{min_step},max_step：{max_step}\n")
         use_concurrent = config.get('USE_CONCURRENT')
         if use_concurrent is not None and use_concurrent == 'True':
             use_concurrent = True

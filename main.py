@@ -14,7 +14,6 @@ import os
 import requests
 from util.aes_help import  encrypt_data, decrypt_data
 import util.zepp_helper as zeppHelper
-
 # 获取默认值转int
 def get_int_value_default(_config: dict, _key, default):
     _config.setdefault(_key, default)
@@ -360,4 +359,13 @@ if __name__ == "__main__":
             print(f"多账号执行间隔：{sleep_seconds}")
             use_concurrent = False
         # endregion
+        MIN_DELAY = 0     # 最少等 0 分钟
+        MAX_DELAY = 15    # 最多等 15 分钟
+        delay_sec = random.randint(MIN_DELAY * 60, MAX_DELAY * 60)
+        if delay_sec > 0:
+            print(f"[随机延迟] 等 {delay_sec // 60} 分 {delay_sec % 60} 秒再开始刷步...")
+            time.sleep(delay_sec)
+        else:
+            print("[随机延迟] 本次不延迟，直接开始")
+        # ===== 随机延迟结束 =====
         execute()
